@@ -7,6 +7,7 @@ This project implements a **production-grade automated evaluation pipeline** for
 This system is designed for **scale (1000+ conversations/min)** and aligns automated evaluations with real user and human feedback.
 
 **Key Goals:**
+
 1. Detect regressions before they impact users
 2. Align evaluation scores with user feedback
 3. Identify improvement opportunities across prompts AND tools
@@ -31,6 +32,7 @@ Clients → Ingestion API → Async Queue → Evaluators → Feedback → Sugges
 ```
 
 **Evaluator Types:**
+
 - **LLM-as-Judge**: Assess response quality, helpfulness, factuality
 - **Tool Call Evaluator**: Verify correct tool selection and parameter accuracy
 - **Multi-turn Coherence**: Check context maintenance and consistency
@@ -69,12 +71,15 @@ Clients → Ingestion API → Async Queue → Evaluators → Feedback → Sugges
 ## API Endpoints
 
 ### Ingestion
+
 - `POST /ingest` – Ingest conversation logs (async queue processing)
 
 ### Evaluation
+
 - `POST /evaluate/{conversation_id}` – Run evaluations on stored conversation
 
 ### Results
+
 - `GET /results/{conversation_id}` – Fetch evaluation results
 
 Swagger UI available at `http://localhost:8000/docs`
@@ -82,6 +87,7 @@ Swagger UI available at `http://localhost:8000/docs`
 ## Sample Data Format
 
 ### Input Conversation
+
 ```json
 {
   "conversation_id": "conv_abc123",
@@ -100,8 +106,11 @@ Swagger UI available at `http://localhost:8000/docs`
       "tool_calls": [
         {
           "tool_name": "flight_search",
-          "parameters": {"destination": "NYC", "date_range": "2024-01-22/2024-01-28"},
-          "result": {"status": "success", "flights": ["..."]},
+          "parameters": {
+            "destination": "NYC",
+            "date_range": "2024-01-22/2024-01-28"
+          },
+          "result": { "status": "success", "flights": ["..."] },
           "latency_ms": 450
         }
       ],
@@ -110,23 +119,24 @@ Swagger UI available at `http://localhost:8000/docs`
   ],
   "feedback": {
     "user_rating": 4,
-    "ops_review": {"quality": "good", "notes": "Correct tool usage"},
+    "ops_review": { "quality": "good", "notes": "Correct tool usage" },
     "annotations": [
-      {"type": "tool_accuracy", "label": "correct", "annotator_id": "ann_001"}
+      { "type": "tool_accuracy", "label": "correct", "annotator_id": "ann_001" }
     ]
   },
-  "metadata": {"total_latency_ms": 1200, "mission_completed": true}
+  "metadata": { "total_latency_ms": 1200, "mission_completed": true }
 }
 ```
 
 ### Output Evaluation
+
 ```json
 {
   "evaluation_id": "eval_xyz789",
   "conversation_id": "conv_abc123",
   "scores": {
     "overall": 0.87,
-    "response_quality": 0.90,
+    "response_quality": 0.9,
     "tool_accuracy": 0.95,
     "coherence": 0.85
   },
@@ -198,11 +208,13 @@ Use `sample_conversation.json` to test the system via the Streamlit UI.
 ## Scaling Strategy
 
 **Current Implementation:**
+
 - AsyncIO-based ingestion queue for concurrent processing
 - SQLite for lightweight persistence (suitable for development/demo)
 - Modular evaluator design for horizontal scaling
 
 **Production Scaling:**
+
 - **Kafka/Kinesis** for ingestion queue (replace asyncio.Queue)
 - **Horizontal evaluator workers** via Kubernetes/Docker Swarm
 - **Batched LLM calls** with request coalescing
