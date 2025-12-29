@@ -1,0 +1,9 @@
+{
+  "conversation_id": "test_conv_001",
+  "messages": [
+    {"role": "user", "content": "Hello, I want to order pizza"},
+    {"role": "assistant", "content": "Great! What toppings would you like?"},
+    {"role": "user", "content": "Pepperoni and mushrooms"},
+    {"role": "assistant", "content": "Perfect! Your order is confirmed."}
+  ]
+}
